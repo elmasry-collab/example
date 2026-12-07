@@ -1,2 +1,2 @@
 # example
-Example public repository to 
+Example public repository to walk through GitHub Wiki, Issues and other Features
