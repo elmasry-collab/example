@@ -1,5 +1,5 @@
 title: "Infant anthropometric questions"
-labels: ["variables", "question"]
+labels: ["anthropometrics", "question"]
 body:
   - type: markdown
     attributes:
