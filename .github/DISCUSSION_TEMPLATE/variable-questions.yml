@@ -1,0 +1,40 @@
+title: "Variable Questions"
+description: "Ask about variable definitions, WHO Z-score cutoffs, BIV rules, or composite risk tiers."
+labels: ["variables", "question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share the variable name(s) and context so collaborators can give an exact answer.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question About Variable(s)
+      description: What are you trying to clarify about a variable's definition, coding, or derivation?
+      placeholder: "e.g., How is composite_risk_tier coded when WLZ is missing but MUAC < 115mm?"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: variable-group
+    attributes:
+      label: Related Variable / Domain
+      multiple: true
+      options:
+        - "Age / DOB / Visit Date"
+        - "WHO Z-Scores (who_wlz, who_laz)"
+        - "Categorical Flags (who_wlz_cat, who_laz_cat)"
+        - "MUAC / Clinical Signs"
+        - "Concurrent WaSt / composite_risk_tier"
+        - "BIV / raw_flagged_audit.csv"
+    validations:
+      required: true
+
+  - type: input
+    id: context-ref
+    attributes:
+      label: Script, Wiki Page, or Dataset Version
+      placeholder: "e.g., construct_anthropometrics.R, Section 4, or v1.0.1"
+    validations:
+      required: false
