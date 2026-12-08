@@ -1,58 +1,88 @@
-name: Bug Report
-description: Report a bug or unexpected behavior.
-title: "[Bug]: "
-labels: ["bug", "needs-triage"]
+name: Data & Variable Request
+description: Report a data issue (e.g., outlier/BIV), request a new derived variable, or request a limited dataset extract.
+title: "[Data Request]: "
+labels: ["data", "needs-triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Please provide as much detail as possible so we can reproduce the issue.
+        Please select the request type below and provide enough detail so the team can verify, reproduce, or build the extract accurately.
+
+  - type: dropdown
+    id: request-role
+    attributes:
+      label: Request Type
+      description: Choose which workflow this request falls under.
+      options:
+        - "1. Report a Data Issue (e.g., outlier, BIV, missingness, or calculation error)"
+        - "2. Create a New Variable from Existing Data (e.g., derived flag, composite index, or threshold)"
+        - "3. Pull a Limited Dataset (e.g., subset by age, site, date range, or columns)"
+    validations:
+      required: true
 
   - type: textarea
     id: summary
     attributes:
-      label: What happened?
-      description: Explain the issue and what you expected to happen instead.
+      label: Summary & Expected Outcome
+      description: Describe the data issue observed, the new variable needed, or the subset/extract requested, along with what you expect.
+      placeholder: |
+        - Data issue: e.g., Child ID 1042 has LAZ = -7.8 (flagged as BIV) or unexpected duplicate visit dates.
+        - New variable: e.g., create `wast_concurrent` (1 if WLZ < -2 and LAZ < -2, else 0).
+        - Limited dataset: e.g., children < 12 months with valid WLZ, LAZ, and MUAC across Site A.
     validations:
       required: true
 
   - type: textarea
-    id: repro
+    id: specs-or-repro
     attributes:
-      label: Steps to Reproduce
+      label: Specifications, Filters, or Steps to Reproduce
+      description: Include exact variable names, formulas/cutoffs, cohort filters, date ranges, or steps to reproduce the issue.
       placeholder: |
-        1. Open '...'
-        2. Click '...'
-        3. Observe '...'
+        - Variables involved: e.g., `age_days`, `who_wlz`, `who_laz`, `muac_mm`, `composite_risk_tier`
+        - Logic / filters / steps: e.g., filter `age_days < 365`, specify inclusion/exclusion rules, or list steps that produced the issue
     validations:
       required: true
 
   - type: input
-    id: version
+    id: dataset-version
     attributes:
-      label: App / Package Version
-      placeholder: "e.g., 1.4.2 or commit abc1234"
+      label: Dataset / Pipeline Version or Commit
+      description: Specify the dataset release, script version, or commit hash being referenced.
+      placeholder: "e.g., v1.0.1, construct_anthropometrics.R, or commit abc1234"
     validations:
       required: true
 
   - type: dropdown
-    id: affected-areas
+    id: affected-domains
     attributes:
-      label: Affected Area(s)
+      label: Affected Data / Pipeline Area(s)
       multiple: true
       options:
-        - UI / Frontend
-        - API / Backend
-        - Authentication
-        - Database / Storage
-        - Documentation
+        - Raw Anthropometrics (Weight, Length/Height, Age, Sex)
+        - Clinical Assessment (MUAC / Edema)
+        - WHO Z-Scores & Categorical Flags (WLZ, LAZ)
+        - Composite Risk Tier / Concurrent WaSt
+        - Data Cleaning / BIV Audit (`raw_flagged_audit.csv`)
+        - Export / Limited Dataset Extract
+        - Documentation / Wiki
     validations:
       required: true
+
+  - type: input
+    id: privacy-scope
+    attributes:
+      label: Access & De-identification Notes (Required for Limited Datasets)
+      description: Note any date shifting, ID hashing, row/column limits, or data-use approval status if pulling a subset.
+      placeholder: "e.g., De-identified IDs only, exact DOB omitted, approved for analysis"
+    validations:
+      required: false
 
   - type: checkboxes
     id: terms
     attributes:
       label: Checklist
       options:
-        - label: I have checked that no duplicate issue already exists.
+        - label: I have checked that no duplicate issue or request already exists.
+          required: true
+        - label: I have verified variable names against the data dictionary / wiki.
           required: true
