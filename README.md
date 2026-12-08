@@ -1,6 +1,5 @@
 # Child Wasting and Stunting: Constructed Data & Derived Variables
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![WHO 2006 Standards](https://img.shields.io/badge/standards-WHO%202006%20LMS-green.svg)](https://www.who.int/tools/child-growth-standards)
 
 This repository contains the data cleaning pipeline, WHO 2006 Child Growth Standard calculations, and derived nutritional indicators used to classify acute (**wasting**) and chronic (**stunting**) malnutrition—as well as concurrent wasting and stunting (**WaSt**)—in children under 1 year of age. It is designed for epidemiologists, data analysts, and public health researchers working with survey and clinical growth datasets.
