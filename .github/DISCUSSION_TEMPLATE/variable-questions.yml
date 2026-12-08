@@ -1,11 +1,10 @@
 title: "Infant anthropometric questions"
-description: "Ask about variable definitions, WHO Z-score cutoffs, BIV rules, or composite risk tiers."
 labels: ["variables", "question"]
 body:
   - type: markdown
     attributes:
       value: |
-        Share the variable name(s) and context so collaborators can give an exact answer.
+        Ask about variable definitions, WHO Z-score cutoffs, BIV rules, or composite risk tiers. Share the variable name(s) and context so collaborators can give an exact answer.
 
   - type: textarea
     id: question
